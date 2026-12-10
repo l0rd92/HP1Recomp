@@ -29,6 +29,32 @@
 
 ## ✨ At a glance
 
+### Build your own Windows copy
+
+Bring your USA PlayStation disc dump (`SLUS-01415`, English/French/Spanish,
+single-track BIN/CUE). Install Git for Windows, Python 3.12 x64 and the MSYS2
+MINGW64 compiler tools, then clone the source **with its dependencies**:
+
+```powershell
+git clone --recurse-submodules https://github.com/l0rd92/HP1Recomp.git
+cd HP1Recomp
+```
+
+Follow the [Windows build instructions](docs/build.md#local-preparation) to
+verify your disc, generate both game executables' native code and build the
+Windows package. Extract your local package and run `HP1Recomp.exe`.
+
+### Credits
+
+- **Argonaut Games** developed the original PlayStation game, published by **Electronic Arts**.
+- **RetroPortingToolKit and PSXRecomp contributors** provide the static recompiler and runtime. HP1Recomp uses a [pinned fork](https://github.com/l0rd92/psxrecomp) of [PSXRecomp](https://github.com/RetroPortingToolKit/psxrecomp).
+- **PCSX-Redux contributors** provide [OpenBIOS](https://github.com/grumpycoders/pcsx-redux), used to boot the game. [TombaRecomp](https://github.com/mstan/TombaRecomp) served as an early toolchain reference.
+- Research used [PS1Recomp](https://github.com/PS1Recomp/ps1-recomp), [Ghidra](https://github.com/NationalSecurityAgency/ghidra) and [ghidra_psx_ldr](https://github.com/lab313ru/ghidra_psx_ldr). [DuckStation](https://github.com/stenzek/duckstation) provided a gameplay reference. The development launcher uses [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+
+See the [third-party notices](THIRD_PARTY_NOTICES.md) for individual licenses.
+
+### Project overview
+
 | | |
 |---|---|
 | **Game** | Harry Potter and the Sorcerer's Stone |

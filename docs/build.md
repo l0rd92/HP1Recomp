@@ -15,6 +15,18 @@ The initial generation compiles the boot executable. `US.GAM` has a KSEG0 PS-X E
 
 ## Local preparation
 
+On Windows install [Git for Windows](https://gitforwindows.org/), Python 3.12
+x64 with the Windows `py` launcher, and [MSYS2](https://www.msys2.org/)
+in its default location (`C:\msys64`). In the MSYS2 MINGW64 shell run:
+
+```bash
+pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja
+```
+
+Run the remaining commands in PowerShell from the cloned repository. Keep
+your original BIN and CUE together outside the checkout. Internet access is
+needed for the first toolchain setup. Stop if a command reports an error.
+
 Initialize the pinned framework checkout and activate the documented development session, then verify and prepare a legally obtained canonical disc using the framework CLI. The source may be passed from any local path; prepared retail files stay under ignored `disc/`.
 
 ```powershell
@@ -24,13 +36,18 @@ python .\psxrecomp\psxrecomp_cli.py verify-disc --config .\game.toml --disc 'C:\
 python .\psxrecomp\psxrecomp_cli.py generate --config .\game.toml --project-root . --disc 'C:\path\to\HP1-USA.cue' --no-aot-static
 ```
 
-Generate the secondary executable from the verified extracted `US.GAM` without copying it into the repository:
+Extract the secondary executable from the prepared data track and generate
+its code locally. The extractor checks the expected SHA-256 before writing:
 
 ```powershell
-.\psxrecomp\recompiler\build\psxrecomp-game.exe 'C:\path\to\US.GAM' --out-dir .\generated\secondary --runtime-code-segment kuseg --strict
+python .\tools\extract_us_gam.py ".\disc\Harry Potter and the Sorcerer's Stone (USA) (En,Fr,Es).bin"
+.\psxrecomp\recompiler\build\psxrecomp-game.exe .\disc\US.GAM --out-dir .\generated\secondary --runtime-code-segment kuseg --strict
 ```
 
-The canonical `US.GAM` SHA-256 is recorded in `docs/phase2-disc.md`; verify the input before generation. The generated provider is ignored retail-derived output and must not be committed.
+To build the playable Windows package, run `.\tools\package_release.ps1`,
+extract the resulting Windows x64 ZIP into a new folder, and start
+`HP1Recomp.exe`. Select your original CUE if prompted. The generated
+provider is ignored retail-derived output and must not be committed.
 
 Phase 4 verified configuration after generation:
 
