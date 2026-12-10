@@ -46,7 +46,11 @@ renderer = "opengl"
 aspect_ratio = "4:3"
 
 [controller]
-default_mode = "digital"
+# HP1 accepts a DualShock and distinguishes partial from full stick travel.
+# Keep the D-pad available while presenting the left stick as real analog input.
+default_mode = "analog"
+p1_device = "gamepad"
+deadzone = 6553
 
 # This source is a one-track MODE2/2352 image. The gate records the observed
 # geometry rather than claiming independent Redump catalogue verification.

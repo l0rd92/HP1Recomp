@@ -49,7 +49,7 @@ Invoke-Native {
     & $Cmake -S $Root -B $BuildPath -G Ninja `
         -DCMAKE_BUILD_TYPE=Release `
         -DPSX_DEBUG_TOOLS=OFF `
-        -DPSX_RECOMP_UI=OFF `
+        -DPSX_RECOMP_UI=ON `
         "-DPSX_GAME_VERSION=$GameVersion"
 } "release configure"
 Invoke-Native {
@@ -84,6 +84,19 @@ Copy-Item -LiteralPath (Join-Path $Root "LICENSE") -Destination $Stage
 Copy-Item -LiteralPath (Join-Path $Root "THIRD_PARTY_NOTICES.md") -Destination $Stage
 Copy-Item -LiteralPath (Join-Path $Root "packaging\release\START_HERE.txt") -Destination $Stage
 Copy-Item -LiteralPath (Join-Path $Root "packaging\release\input.ini") -Destination $Stage
+$BuiltAssets = Join-Path $BuildPath "assets"
+if (-not (Test-Path -LiteralPath (Join-Path $BuiltAssets "fonts")) -or
+    -not (Test-Path -LiteralPath (Join-Path $BuiltAssets "img"))) {
+    throw "Built recomp-ui launcher assets are missing: $BuiltAssets"
+}
+Copy-Item -LiteralPath $BuiltAssets -Destination $Stage -Recurse
+$RuntimeAssets = Join-Path $Stage "assets"
+Copy-Item -LiteralPath (Join-Path $Root "assets\psxrecomp.png") -Destination $RuntimeAssets -Force
+Copy-Item -LiteralPath (Join-Path $Root "assets\startup-logo.png") -Destination $RuntimeAssets -Force
+$DocsAssets = Join-Path $Stage "docs\assets"
+New-Item -ItemType Directory -Force $DocsAssets | Out-Null
+Copy-Item -LiteralPath (Join-Path $Root "docs\assets\hp1recomp-logo.png") -Destination $DocsAssets
+Copy-Item -LiteralPath (Join-Path $Root "docs\assets\hp1recomp-icon.png") -Destination $DocsAssets
 
 $BiosSource = Join-Path $BuildPath "bios"
 $BiosDestination = Join-Path $Stage "bios"
@@ -99,6 +112,14 @@ Copy-Item -LiteralPath (Join-Path $Root "psxrecomp\runtime\licenses") `
     -Destination $LicensesDestination -Recurse
 Copy-Item -LiteralPath (Join-Path $Root "psxrecomp\LICENSE") `
     -Destination (Join-Path $LicensesDestination "PSXRecomp-LICENSE.txt")
+Copy-Item -LiteralPath (Join-Path $Root "recomp-ui\LICENSE") `
+    -Destination (Join-Path $LicensesDestination "recomp-ui-LICENSE.txt")
+Copy-Item -LiteralPath (Join-Path $Root "recomp-ui\src\third_party\imgui\LICENSE.txt") `
+    -Destination (Join-Path $LicensesDestination "Dear-ImGui-LICENSE.txt")
+Copy-Item -LiteralPath (Join-Path $Root "recomp-ui\assets\common\fonts\NOTICE.md") `
+    -Destination (Join-Path $LicensesDestination "recomp-ui-fonts-NOTICE.md")
+Copy-Item -LiteralPath (Join-Path $Root "recomp-ui\assets\common\img\NOTICE.md") `
+    -Destination (Join-Path $LicensesDestination "recomp-ui-images-NOTICE.md")
 if (@(Get-ChildItem -LiteralPath $LicensesDestination -File).Count -lt 1) {
     throw "No third-party notices were staged"
 }
@@ -111,7 +132,7 @@ $systemDlls = @(
     "advapi32.dll", "ws2_32.dll", "comdlg32.dll", "dbghelp.dll", "ole32.dll",
     "oleaut32.dll", "winmm.dll", "imm32.dll", "version.dll", "setupapi.dll",
     "dinput8.dll", "rpcrt4.dll", "hid.dll", "cfgmgr32.dll", "opengl32.dll",
-    "d2d1.dll", "dwrite.dll", "ucrtbase.dll"
+    "d2d1.dll", "dwrite.dll", "windowscodecs.dll", "ucrtbase.dll"
 )
 $nonSystem = $imports | Where-Object {
     $systemDlls -notcontains $_.ToLower() -and $_ -notlike "api-ms-win-crt-*.dll"

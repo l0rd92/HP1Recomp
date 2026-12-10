@@ -34,6 +34,13 @@ directory. Refer to the framework's
 for additional dependencies and their terms. This list is not a substitute
 for auditing the exact dependencies of a release build.
 
+## recomp-ui
+
+[recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui) provides the
+graphical launcher and is distributed under the MIT License. The Windows
+packager copies its license, the vendored Dear ImGui license, and its bundled
+font/image notices unchanged into the package's `licenses/` directory.
+
 ## PS1Recomp
 
 [PS1Recomp](https://github.com/PS1Recomp/ps1-recomp) is an auxiliary,

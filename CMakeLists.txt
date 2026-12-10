@@ -11,13 +11,16 @@ if(NOT EXISTS "${PSXRECOMP_ROOT}/runtime/runtime.cmake")
         "Initialize the pinned submodule or set -DPSXRECOMP_ROOT=<path>.")
 endif()
 
-# Keep the first bring-up headless/minimal. The optional launcher can be added
-# after the native boot path is proven rather than becoming a Phase 4 dependency.
-set(PSX_RECOMP_UI OFF CACHE BOOL "Build the optional recomp-ui launcher" FORCE)
+# Phase 7 release builds use the shared PlayStation launcher. This gives the
+# player a proper game/disc, display and controller setup screen before boot.
+set(PSX_RECOMP_UI ON CACHE BOOL "Build the recomp-ui launcher" FORCE)
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 
 psxrecomp_add_game_runtime(psx-runtime
     WINDOW_TITLE "Harry Potter and the Sorcerer's Stone Recompiled"
+    APP_ICON "${CMAKE_CURRENT_SOURCE_DIR}/assets/psxrecomp.ico"
+    LAUNCHER_BOXART "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/img/boxart.tga"
+    LAUNCHER_BRAND "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/img/brand_psx.tga"
     DEFAULT_GAME_CONFIG_PATH "game.toml"
     MAX_PLAYERS 1
     GEN_MARKER "generated/SLUS_014.15_dispatch.c"
@@ -65,6 +68,14 @@ add_custom_command(TARGET psx-runtime POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/game.toml"
         "$<TARGET_FILE_DIR:psx-runtime>/game.toml"
+    COMMAND ${CMAKE_COMMAND} -E make_directory
+        "$<TARGET_FILE_DIR:psx-runtime>/assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/assets/startup-logo.png"
+        "$<TARGET_FILE_DIR:psx-runtime>/assets/startup-logo.png"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/launcher_assets/img/brand_psx.tga"
+        "$<TARGET_FILE_DIR:psx-runtime>/assets/img/brand_psx.tga"
     COMMENT "Staging HP1 game configuration"
     VERBATIM)
 

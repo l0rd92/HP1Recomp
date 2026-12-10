@@ -5,17 +5,22 @@ save data, or copyrighted game assets.
 
 First launch:
 1. Run HP1Recomp.exe.
-2. Select your legally obtained Harry Potter and the Sorcerer's Stone (USA,
-   En/Fr/Es, SLUS-01415) disc image when Windows asks for it.
+2. The HP1Recomp launcher opens before the game. Choose your legally obtained
+   Harry Potter and the Sorcerer's Stone (USA, En/Fr/Es, SLUS-01415) image in
+   the Game panel.
 3. Pick the .cue file when your copy has a .cue and one or more .bin files.
-4. OpenBIOS is included and selected automatically. A retail BIOS is optional.
+4. Review Display and Controller settings, then select Play.
+5. OpenBIOS is included and selected automatically. A retail BIOS is optional.
 
 The selected disc is remembered in disc.cfg. Settings and controller bindings
 are stored beside the executable. Memory cards are stored in the saves folder.
+Development heartbeat and overlay-capture files are disabled in this release;
+an actual runtime failure may still leave a diagnostic report for support.
 
 Controller notes:
 - DualSense works over Bluetooth through SDL.
-- D-pad and left stick both drive the original PS1 digital directions.
+- HP1Recomp presents a DualShock by default: the left stick is proportional,
+  while the physical D-pad remains available as the original digital input.
 - SDL names the face buttons a/b/x/y; the supplied mapping translates them to
   Cross/Circle/Square/Triangle.
 
